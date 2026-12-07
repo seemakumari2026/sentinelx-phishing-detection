@@ -10,6 +10,13 @@ The application analyzes the content of an email or message and predicts whether
 
 I built this project to explore how Machine Learning can be used to solve a real-world cybersecurity problem and to gain practical experience in Python, Flask, and web development.
 
+
+## 📸 Project Dashboard
+
+Here is a preview of the SentinelX security dashboard.
+
+![SentinelX Dashboard](screenshots/dashboard.png)
+
 ## 🚀 Features
 
 - Machine Learning-based phishing detection
