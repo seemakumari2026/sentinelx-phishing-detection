@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SentinelX | Security Platform</title>
+
+    <meta name="description" content="SentinelX AI-powered phishing email and message detection security platform.">
+
+    <style>
+        /* =====================================
+           SENTINELX PROFESSIONAL UI
+        ===================================== */
+
+        :root {
+            --bg: #0b1120;
+            --sidebar: #101827;
+            --card: #151f32;
+            --card-light: #1b2940;
+            --border: #293850;
+            --text: #e8eef8;
+            --muted: #8c9bb4;
+            --blue: #38bdf8;
+            --purple: #8b5cf6;
+            --green: #22c55e;
+            --red: #ef4444;
+            --yellow: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button,
+        textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =====================================
+           SIDEBAR
+        ===================================== */
+
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar);
+            border-right: 1px solid var(--border);
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            margin-bottom: 38px;
+        }
+
+        .brand-name {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .menu-title {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #9eacc2;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background: #1e3654;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid var(--blue);
+        }
+
+        .sidebar-status {
+            margin-top: 45px;
+            padding: 15px;
+            background: #142a27;
+            border: 1px solid #245044;
+            border-radius: 10px;
+        }
+
+        .sidebar-status p {
+            font-size: 12px;
+            color: #8ba99e;
+            margin-bottom: 9px;
+        }
+
+        .online-status {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* =====================================
+           MAIN CONTENT
+        ===================================== */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 28px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .system-pill {
+            background: #123329;
+            border: 1px solid #245b45;
+            color: #4ade80;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .admin-badge {
+            background: var(--card-light);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+        }
+
+        /* =====================================
+           SECTION TITLES
+        ===================================== */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* =====================================
+           ANALYTICS CARDS
+        ===================================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 13px;
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #3b5d85;
+            transform: translateY(-2px);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        .icon-blue {
+            background: #123b56;
+            color: var(--blue);
+        }
+
+        .icon-red {
+            background: #481e2b;
+            color: #fb7185;
+        }
+
+        .icon-green {
+            background: #153b2c;
+            color: #4ade80;
+        }
+
+        .icon-purple {
+            background: #332153;
+            color: #c4b5fd;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .stat-description {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* =====================================
+           SCANNER PANEL
+        ===================================== */
+
+        .scanner-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 25px;
+        }
+
+        .scanner-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .scanner-title h2 {
+            font-size: 20px;
+        }
+
+        .scanner-title-icon {
+            font-size: 25px;
+            color: var(--blue);
+        }
+
+        .scanner-description {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            color: #d4deed;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        #emailInput {
+            width: 100%;
+            min-height: 220px;
+            resize: vertical;
+            background: #0c1525;
+            border: 1px solid #30415c;
+            border-radius: 10px;
+            color: #e5edf9;
+            padding: 17px;
+            font-size: 14px;
+            line-height: 1.7;
+            outline: none;
+        }
+
+        #emailInput:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 2px #38bdf820;
+        }
+
+        #emailInput::placeholder {
+            color: #63748d;
+        }
+
+        .input-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            margin-bottom: 20px;
+        }
+
+        #charCount {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .privacy-note {
+            color: #7c91aa;
+            font-size: 11px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            color: #c4d1e4;
+            background: #233149;
+            border: 1px solid #344761;
+        }
+
+        .btn-secondary:hover {
+            background: #30415a;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* =====================================
+           ERROR DISPLAY
+        ===================================== */
+
+        #scanError {
+            margin-top: 20px;
+            padding: 16px;
+            background: #3b1720;
+            border: 1px solid #7f2938;
+            border-radius: 10px;
+            color: #fda4af;
+            font-size: 13px;
+        }
+
+        #scanError[hidden],
+        #scanResult[hidden] {
+            display: none !important;
+        }
+
+        .error-title {
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        /* =====================================
+           SCAN RESULT
+        ===================================== */
+
+        #scanResult {
+            margin-top: 24px;
+            background: #101a2b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .result-header h3 {
+            font-size: 18px;
+        }
+
+        .classification-badge {
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .classification-badge.fraud {
+            background: #4a1824;
+            border: 1px solid #a83248;
+            color: #fb7185;
+        }
+
+        .classification-badge.legitimate {
+            background: #123b2a;
+            border: 1px solid #287c50;
+            color: #4ade80;
+        }
+
+        .classification-badge.unknown {
+            background: #352b14;
+            border: 1px solid #80621e;
+            color: #fbbf24;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .result-metric {
+            background: #17243a;
+            border: 1px solid #293b56;
+            border-radius: 10px;
+            padding: 17px;
+        }
+
+        .result-metric p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .result-metric strong {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .threat-level.high {
+            color: #fb7185;
+        }
+
+        .threat-level.medium {
+            color: #fbbf24;
+        }
+
+        .threat-level.low {
+            color: #4ade80;
+        }
+
+        .result-message-box {
+            padding: 15px;
+            background: #17243a;
+            border-radius: 9px;
+            border-left: 3px solid var(--blue);
+            margin-bottom: 20px;
+        }
+
+        #resultMessage {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .indicators-heading {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        #indicatorsList {
+            padding-left: 20px;
+            color: #c0cee1;
+        }
+
+        #indicatorsList li {
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        /* =====================================
+           HISTORY
+        ===================================== */
+
+        .history-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .history-table th {
+            color: #8da1bc;
+            background: #111c2d;
+            padding: 14px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .history-table td {
+            padding: 14px;
+            border-bottom: 1px solid #26344a;
+            font-size: 12px;
+            color: #c6d3e5;
+            max-width: 250px;
+            overflow-wrap: anywhere;
+        }
+
+        .history-table tr:hover td {
+            background: #1b2940;
+        }
+
+        .fraud-text {
+            color: #fb7185 !important;
+            font-weight: 800;
+        }
+
+        .safe-text {
+            color: #4ade80 !important;
+            font-weight: 800;
+        }
+
+        .unknown-text {
+            color: #fbbf24 !important;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px !important;
+            color: var(--muted) !important;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .footer {
+            text-align: center;
+            color: #65758d;
+            font-size: 11px;
+            padding: 20px 0;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 1100px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .menu-title {
+                margin-top: 15px;
+            }
+
+            .sidebar-status {
+                margin-top: 15px;
+            }
+
+            .main-content {
+                padding: 17px;
+            }
+
+            .topbar h1 {
+                font-size: 22px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+            .stat-value {
+                font-size: 24px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scanner-card,
+            .history-card {
+                padding: 16px;
+            }
+
+        }
+
+        @media (max-width: 430px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar-right {
+                width: 100%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-name">
+                    SX SentinelX
+                </div>
+
+                <div class="brand-subtitle">
+                    SECURITY PLATFORM
+                </div>
+
+            </div>
+
+            <div class="menu-title">
+                MAIN MENU
+            </div>
+
+            <nav>
+
+                <a href="#overview" class="nav-link active">
+                    ▦ Overview
+                </a>
+
+                <a href="#scanner" class="nav-link">
+                    ⌕ AI Email Scanner
+                </a>
+
+                <a href="#history" class="nav-link">
+                    ◷ Scan History
+                </a>
+
+                <a href="#security" class="nav-link">
+                    ⚙ Security Settings
+                </a>
+
+            </nav>
+
+            <div class="sidebar-status">
+
+                <p>System Monitoring</p>
+
+                <div class="online-status">
+                    ● SYSTEM ONLINE
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Security Dashboard</h1>
+
+                    <p>
+                        Monitor and analyze email security threats
+                    </p>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="system-pill">
+                        ● LIVE SYSTEM
+                    </span>
+
+                    <div class="admin-badge">
+                        SX &nbsp; Security Admin
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+             OVERVIEW
+        ====================================== -->
+
+            <section id="overview">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Overview</h2>
+
+                        <p>
+                            Real-time security performance
+                        </p>
+
+                    </div>
+
+                    <button type="button" id="refreshBtn" class="btn btn-secondary">
+
+                        ↻ Refresh Data
+
+                    </button>
+
+                </div>
+
+
+                <!-- ANALYTICS CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Detection System
+                            </span>
+
+                            <span class="stat-icon icon-green">
+                                ✓
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value">
+                            ACTIVE
+                        </div>
+
+                        <div class="stat-description">
+                            AI engine status
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Algorithm Logistics
+                            </span>
+
+                            <span class="stat-icon icon-purple">
+                                ⌘
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value">
+                            {{ model_status }}
+                        </div>
+
+                        <div class="stat-description">
+                            Model availability
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Total Scans
+                            </span>
+
+                            <span class="stat-icon icon-blue">
+                                ▣
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value" id="totalScans">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Emails and messages analyzed
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Threats Detected
+                            </span>
+
+                            <span class="stat-icon icon-red">
+                                ⚠
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value" id="fraudDetected">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Potential phishing messages
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Safe Messages
+                            </span>
+
+                            <span class="stat-icon icon-green">
+                                ✓
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value" id="safeMessages">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Classified as legitimate
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Average Confidence
+                            </span>
+
+                            <span class="stat-icon icon-purple">
+                                %
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value" id="avgConfidence">
+                            0%
+                        </div>
+
+                        <div class="stat-description">
+                            Model prediction confidence
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Analysis Enabled
+                            </span>
+
+                            <span class="stat-icon icon-blue">
+                                ◎
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value">
+                            ENABLED
+                        </div>
+
+                        <div class="stat-description">
+                            Scanning service
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                Security Status
+                            </span>
+
+                            <span class="stat-icon icon-green">
+                                ⛨
+                            </span>
+
+                        </div>
+
+                        <div class="stat-value">
+                            ONLINE
+                        </div>
+
+                        <div class="stat-description">
+                            SentinelX platform
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+             AI EMAIL SCANNER
+        ====================================== -->
+
+            <section id="scanner">
+
+                <div class="scanner-card">
+
+                    <div class="scanner-title">
+
+                        <span class="scanner-title-icon">
+                            ⌕
+                        </span>
+
+                        <h2>AI Email Scanner</h2>
+
+                    </div>
+
+                    <p class="scanner-description">
+                        Analyze email, SMS or message content
+                        for phishing and suspicious indicators.
+                    </p>
+
+
+                    <label for="emailInput" class="input-label">
+
+                        EMAIL / MESSAGE CONTENT
+
+                    </label>
+
+
+                    <textarea id="emailInput" name="email" maxlength="10000" placeholder="Paste your suspicious email or message here...
+
+Example:
+Dear Customer,
+Your account has been suspended.
+Click here to verify your account.
+Please enter your password and OTP."></textarea>
+
+
+                    <div class="input-footer">
+
+                        <span id="charCount">
+                            0 / 10000 characters
+                        </span>
+
+                        <span class="privacy-note">
+                            Analysis uses your local ML model
+                        </span>
+
+                    </div>
+
+
+                    <div class="button-group">
+
+                        <button type="button" id="scanBtn" class="btn btn-primary">
+
+                            ⌕ Scan Email
+
+                        </button>
+
+                        <button type="button" id="clearBtn" class="btn btn-secondary">
+
+                            Clear
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- ERROR RESULT -->
+
+                    <div id="scanError" hidden>
+
+                        <div class="error-title">
+                            ⚠ SCAN ERROR
+                        </div>
+
+                        <div id="errorMessage">
+                            Scan failed. Please try again.
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUCCESS RESULT -->
+
+                    <div id="scanResult" hidden>
+
+                        <div class="result-header">
+
+                            <h3>
+                                AI Classification Result
+                            </h3>
+
+                            <span id="classificationResult" class="classification-badge unknown">
+
+                                UNKNOWN
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- RESULT METRICS -->
+
+                        <div class="result-grid">
+
+                            <div class="result-metric">
+
+                                <p>
+                                    Confidence Score
+                                </p>
+
+                                <strong id="confidenceResult">
+                                    0%
+                                </strong>
+
+                            </div>
+
+
+                            <div class="result-metric">
+
+                                <p>
+                                    Risk Score
+                                </p>
+
+                                <strong id="riskScoreResult">
+                                    0/100
+                                </strong>
+
+                            </div>
+
+
+                            <div class="result-metric">
+
+                                <p>
+                                    Threat Level
+                                </p>
+
+                                <strong id="threatLevelResult" class="threat-level">
+
+                                    UNKNOWN
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RESULT MESSAGE -->
+
+                        <div class="result-message-box">
+
+                            <p id="resultMessage">
+                                Analysis completed.
+                            </p>
+
+                        </div>
+
+
+                        <!-- INDICATORS -->
+
+                        <h4 class="indicators-heading">
+                            ⚠ Suspicious Indicators
+                        </h4>
+
+                        <ul id="indicatorsList">
+
+                            <li>
+                                No indicators detected.
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+             SCAN HISTORY
+        ====================================== -->
+
+            <section id="history">
+
+                <div class="history-card">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>Scan History</h2>
+
+                            <p>
+                                Recently analyzed emails and messages
+                            </p>
+
+                        </div>
+
+                        <a href="/export" class="btn btn-secondary" style="text-decoration:none">
+
+                            ↓ Export CSV
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table class="history-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Scan ID</th>
+
+                                    <th>Email / Message</th>
+
+                                    <th>Classification</th>
+
+                                    <th>Risk Score</th>
+
+                                    <th>Threat Level</th>
+
+                                    <th>Scanned At</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="historyTableBody">
+
+                                <tr>
+
+                                    <td colspan="6" class="empty-state">
+
+                                        Loading scan history...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+             SECURITY SETTINGS
+        ====================================== -->
+
+            <section id="security">
+
+                <div class="history-card">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <h2>Security Settings</h2>
+
+                            <p>
+                                SentinelX system status
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="result-grid">
+
+                        <div class="result-metric">
+
+                            <p>
+                                AI Model
+                            </p>
+
+                            <strong>
+                                {{ model_status }}
+                            </strong>
+
+                        </div>
+
+                        <div class="result-metric">
+
+                            <p>
+                                Application
+                            </p>
+
+                            <strong style="color:#4ade80">
+                                ONLINE
+                            </strong>
+
+                        </div>
+
+                        <div class="result-metric">
+
+                            <p>
+                                Scanner API
+                            </p>
+
+                            <strong style="color:#38bdf8">
+                                /scan
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <p style="color:#8c9bb4;font-size:12px;line-height:1.8">
+
+                        SentinelX uses a machine learning model to
+                        classify messages. Model predictions are not
+                        guaranteed to be correct. Always verify suspicious
+                        links and sender identities independently.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+            <footer class="footer">
+
+                SENTINELX SECURITY PLATFORM
+                &nbsp; | &nbsp;
+                AI-POWERED PHISHING DETECTION
+                &nbsp; | &nbsp;
+                LOCAL DEVELOPMENT SYSTEM
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
