@@ -1,18 +1,23 @@
-# SENTINELX – AI Phishing Email Detection System
+# 🛡️ SentinelX – AI-Powered Phishing Email Detection System
 
-## Overview
-SentinelX is a Machine Learning-based cybersecurity project designed to detect phishing emails and suspicious messages. It uses Python, Flask, and a trained ML model to classify messages as legitimate or phishing.
+## 📌 About the Project
 
-## Features
-- AI/ML-based phishing email detection
+SentinelX is an AI-powered cybersecurity project designed to detect phishing emails and suspicious messages using Machine Learning.
+
+The system analyzes email or message text and predicts whether it is legitimate or phishing. It provides a simple dashboard for security analysis.
+
+## 🚀 Features
+
+- AI-based phishing email detection
+- Legitimate and phishing message classification
+- Interactive web dashboard
 - Email and message scanning
-- Legitimate vs. phishing classification
-- Flask web application
-- Security dashboard
-- SQLite database integration
-- Scan result monitoring
+- Scan history using SQLite database
+- Machine Learning model integration
+- User-friendly interface
 
-## Technologies Used
+## 🛠️ Technologies Used
+
 - Python
 - Flask
 - Machine Learning
@@ -22,52 +27,78 @@ SentinelX is a Machine Learning-based cybersecurity project designed to detect p
 - CSS
 - JavaScript
 
-## Project Structure
-- `app.py` – Main Flask application
-- `train_model.py` – Model training script
-- `phishing_model.pkl` – Trained ML model
-- `fix_database.py` – Database utility
-- `requirements.txt` – Python dependencies
+## 📂 Project Structure
 
-## Installation and Setup
+```text
+SentinelX_phishing_Detection/
+│
+├── app.py
+├── train_model.py
+├── fix_database.py
+├── phishing_model.pkl
+├── requirements.txt
+├── index.html
+├── style.css
+├── script.js
+│
+├── dataset/
+├── database/
+├── templates/
+└── static/
+```
 
-1. Clone the repository:
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/seemakumari2026/sentinelx-phishing-detection.git
 ```
 
-2. Open the project folder:
+### 2. Open the Project Folder
 
 ```bash
 cd sentinelx-phishing-detection
 ```
 
-3. Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the application:
+### 4. Run the Application
 
 ```bash
 python app.py
 ```
 
-5. Open your browser and visit:
+### 5. Open in Browser
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Purpose
-This project was developed to demonstrate the application of Machine Learning in cybersecurity and phishing threat detection.
+## 🎯 Project Objective
 
-## Disclaimer
-This project is for educational and cybersecurity awareness purposes only. Model predictions may not be 100% accurate.
+The objective of SentinelX is to demonstrate how Machine Learning can be applied in cybersecurity to identify phishing emails and suspicious messages.
 
-## Author
-Seema Kumari
+## 🔮 Future Improvements
 
-B.Tech – Cyber Security
+- Real-time email threat analysis
+- URL-based phishing detection
+- Advanced threat analytics
+- Improved detection accuracy
+- Security reports and visualizations
+
+## 👩‍💻 Author
+
+**Seema Kumari**
+
+B.Tech Cyber Security Student
+
+GitHub: [seemakumari2026](https://github.com/seemakumari2026)
+
+## ⭐ Acknowledgement
+
+This project was developed as a learning project to explore Machine Learning and Cybersecurity.
